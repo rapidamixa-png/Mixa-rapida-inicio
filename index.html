@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mixa Rápida - Avaliação VIP</title>
+    <!-- Styles -->
+    <link rel="stylesheet" href="styles.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Outfit:wght@700;900&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- 1. Cabeçalho Minimalista -->
+    <header class="navbar-minimal">
+        <div class="logo">
+            <span class="logo-text">MIXA<span class="highlight-green">RÁPIDA</span></span>
+        </div>
+    </header>
+
+    <main class="main-content">
+        <div class="container">
+            <!-- 2. Section de Vídeo -->
+            <section class="video-section">
+                <div class="urgent-tag">
+                    <i class="fas fa-lock text-orange"></i> Acesso Restrito Temporariamente Aberto
+                </div>
+                <h1 class="headline">
+                    Assista a este <span class="highlight-green">vídeo curto</span> antes de prosseguir...
+                </h1>
+                
+                <div class="video-container">
+                    <video class="video-placeholder" controls autoplay loop muted playsinline style="background: #000; object-fit: contain;">
+                        <source src="1.mp4" type="video/mp4">
+                        O seu navegador não suporta a visualização do vídeo.
+                    </video>
+                </div>
+                
+                <p class="video-subtext">Certifique-se que assistiu até ao fim antes de iniciar a qualificação abaixo.</p>
+            </section>
+
+            <!-- 3. Questionário (Quiz) -->
+            <section class="quiz-section" id="quiz-container">
+                <div class="quiz-card">
+                    
+                    <div class="progress-container">
+                        <div class="progress-text">Pergunta <span id="current-step">1</span> de <span id="total-steps">3</span></div>
+                        <div class="progress-bar-bg">
+                            <div class="progress-bar" id="progress-bar"></div>
+                        </div>
+                    </div>
+
+                    <!-- Step 1 -->
+                    <div class="quiz-step active" id="step-1">
+                        <h2 class="quiz-question">Há quanto tempo aposta em eventos desportivos?</h2>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="nextStep(1)">Sou iniciante (0 - 6 meses)</button>
+                            <button class="quiz-option" onclick="nextStep(1)">Já aposto há mais de 1 ano</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="quiz-step" id="step-2">
+                        <h2 class="quiz-question">Quais têm sido os seus resultados atualmente?</h2>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="nextStep(2)">Estou a perder dinheiro</button>
+                            <button class="quiz-option" onclick="nextStep(2)">Empato (nem ganho, nem perco)</button>
+                            <button class="quiz-option" onclick="nextStep(2)">Já tenho alguns lucros mínimos</button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="quiz-step" id="step-3">
+                        <h2 class="quiz-question">Está disposto(a) a seguir rigorosamente a nossa gestão de banca para garantir os seus lucros?</h2>
+                        <div class="quiz-options">
+                            <button class="quiz-option" onclick="finishQuiz()">Sim, estou 100% comprometido(a)</button>
+                            <button class="quiz-option" onclick="finishQuiz()">Não, prefiro apostar por impulso</button>
+                        </div>
+                    </div>
+
+                    <!-- Final Action (Hidden initially) -->
+                    <div class="quiz-step result-step" id="step-final">
+                        <div class="success-icon heartbeat">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <h2 class="quiz-question text-green mt-3">Perfil Aprovado!</h2>
+                        <p class="mb-4 text-muted">A sua vaga no Grupo VIP MIXA RÁPIDA foi reservada com sucesso pelas próximas 2 horas.</p>
+                        
+                        <!-- LIGAÇÃO PARA A PÁGINA DE VENDAS -->
+                        <a href="https://mixarapidaa.netlify.app/" class="btn btn-primary btn-large btn-block cta-pulse" target="_blank">
+                            Quero a minha Vaga no VIP <i class="fas fa-arrow-right ml-2"></i>
+                        </a>
+                        <p class="secure-text mt-3"><i class="fas fa-lock"></i> Pagamento 100% Seguro</p>
+                    </div>
+
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- 4. Rodapé Minimalista -->
+    <footer class="footer-minimal">
+        <div class="container text-center">
+            <p>&copy; <span id="year"></span> Mixa Rápida. Todos os direitos reservados.</p>
+            <p class="legal-text mt-2">Os resultados passados não garantem ganhos futuros. Aposte com responsabilidade. +18</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

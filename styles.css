@@ -1,0 +1,314 @@
+/* Minimalist Dark Theme for Bridge Page */
+:root {
+    --bg-dark: #090e14;
+    --bg-card: #141b26;
+    --text-main: #f3f4f6;
+    --text-muted: #9ca3af;
+    
+    /* Brand Colors */
+    --neon-green: #00d084;
+    --neon-green-glow: rgba(0, 208, 132, 0.4);
+    --action-orange: #ff5e3a;
+    
+    --border-color: #263142;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+h1, h2, h3 {
+    font-family: 'Outfit', sans-serif;
+}
+
+.container {
+    max-width: 900px; /* Mais estreito para focar a atenção */
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.text-center { text-align: center; }
+.highlight-green { color: var(--neon-green); }
+.text-green { color: var(--neon-green); }
+.text-orange { color: var(--action-orange); }
+.text-muted { color: var(--text-muted); }
+.mt-2 { margin-top: 0.5rem; }
+.mt-3 { margin-top: 1rem; }
+.mb-4 { margin-bottom: 1.5rem; }
+.ml-2 { margin-left: 0.5rem; }
+
+/* Navbar Minimalista (Sem links de distração) */
+.navbar-minimal {
+    padding: 20px 0;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    background-color: rgba(9, 14, 20, 0.95);
+}
+
+.logo-text {
+    font-family: 'Outfit', sans-serif;
+    font-weight: 900;
+    font-size: 1.8rem;
+    letter-spacing: -0.5px;
+}
+
+/* Main Content Area */
+.main-content {
+    flex-grow: 1;
+    padding: 40px 0 60px;
+}
+
+/* Video Section */
+.video-section {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.urgent-tag {
+    display: inline-block;
+    background-color: rgba(255, 94, 58, 0.1);
+    color: var(--text-main);
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    border: 1px solid rgba(255, 94, 58, 0.3);
+}
+
+.headline {
+    font-size: 2.2rem;
+    line-height: 1.3;
+    margin-bottom: 30px;
+    font-weight: 800;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* 16:9 ratio */
+    height: 0;
+    overflow: hidden;
+    max-width: 100%;
+    background: #000;
+    border-radius: 12px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    border: 1px solid var(--border-color);
+    margin: 0 auto 15px;
+}
+
+.video-container iframe,
+.video-placeholder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.flex-center {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.placeholder-content {
+    color: var(--text-muted);
+}
+
+.play-icon {
+    font-size: 4rem;
+    color: var(--neon-green);
+    margin-bottom: 15px;
+    opacity: 0.8;
+}
+
+.video-subtext {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* Quiz Section */
+.quiz-section {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.quiz-card {
+    background-color: var(--bg-card);
+    border-radius: 16px;
+    padding: 40px 30px;
+    border: 1px solid var(--border-color);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    text-align: center;
+}
+
+/* Progress Bar */
+.progress-container {
+    margin-bottom: 30px;
+}
+
+.progress-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+}
+
+.progress-bar-bg {
+    width: 100%;
+    height: 6px;
+    background-color: var(--bg-dark);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    height: 100%;
+    background-color: var(--neon-green);
+    width: 0%; /* Alterado via JS */
+    transition: width 0.4s ease;
+}
+
+/* Quiz Steps */
+.quiz-step {
+    display: none;
+    animation: fadeIn 0.4s ease;
+}
+
+.quiz-step.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.quiz-question {
+    font-size: 1.4rem;
+    margin-bottom: 25px;
+    line-height: 1.4;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.quiz-option {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    padding: 18px 20px;
+    border-radius: 10px;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.quiz-option:hover {
+    background-color: rgba(0, 208, 132, 0.1);
+    border-color: var(--neon-green);
+    transform: translateY(-2px);
+}
+
+/* Final Step */
+.success-icon {
+    font-size: 4rem;
+    color: var(--neon-green);
+    margin-bottom: 10px;
+}
+
+.heartbeat {
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    14% { transform: scale(1.15); }
+    28% { transform: scale(1); }
+    42% { transform: scale(1.15); }
+    70% { transform: scale(1); }
+}
+
+.btn {
+    display: inline-block;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 800;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--neon-green);
+    color: #000;
+    box-shadow: 0 4px 15px var(--neon-green-glow);
+}
+
+.btn-primary:hover {
+    background-color: #00e691;
+    box-shadow: 0 6px 20px rgba(0, 208, 132, 0.6);
+}
+
+.btn-large {
+    padding: 18px 30px;
+    font-size: 1.2rem;
+}
+
+.btn-block {
+    display: block;
+    width: 100%;
+}
+
+.cta-pulse {
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { box-shadow: 0 0 0 0 var(--neon-green-glow); }
+    70% { box-shadow: 0 0 0 15px rgba(0, 208, 132, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(0, 208, 132, 0); }
+}
+
+.secure-text {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+/* Footer */
+.footer-minimal {
+    padding: 30px 0;
+    border-top: 1px solid var(--border-color);
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.legal-text {
+    font-size: 0.75rem;
+    opacity: 0.6;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .headline { font-size: 1.8rem; }
+    .quiz-card { padding: 30px 20px; }
+    .quiz-question { font-size: 1.2rem; }
+    .btn-large { font-size: 1.1rem; }
+}
